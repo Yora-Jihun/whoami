@@ -1,0 +1,53 @@
+service: yora-ji-hun
+
+provider:
+    name: aws
+    region: us-east-1
+    runtime: php-8.3
+    environment:
+        APP_NAME: "Yora Ji Hun"
+        APP_ENV: production
+        APP_DEBUG: false
+        LOG_CHANNEL: stderr
+        LOG_LEVEL: error
+        DB_CONNECTION: mysql
+        DB_HOST: ${ssm:/yora-ji-hun/db-host~true}
+        DB_PORT: 3306
+        DB_DATABASE: laravel
+        DB_USERNAME: ${ssm:/yora-ji-hun/db-user~true}
+        DB_PASSWORD: ${ssm:/yora-ji-hun/db-pass~true}
+        SESSION_DRIVER: database
+        CACHE_STORE: database
+        QUEUE_CONNECTION: database
+        FILESYSTEM_DISK: s3
+        AWS_DEFAULT_REGION: us-east-1
+        AWS_BUCKET: ${ssm:/yora-ji-hun/s3-bucket~true}
+
+plugins:
+    - ./vendor/bref/bref
+
+functions:
+    web:
+        handler: public/index.php
+        timeout: 28
+        memorySize: 512
+        layers:
+            - ${bref:layer.php-83}
+        events:
+            - httpApi: '*'
+
+    # Optional: Artisan commands via API
+    console:
+        handler: bin/console
+        timeout: 120
+        layers:
+            - ${bref:layer.php-83}
+        events:
+            - httpApi: 'POST /console/{proxy+}'
+
+resources:
+    Resources:
+        AssetsBucket:
+            Type: AWS::S3::Bucket
+            Properties:
+                BucketName: yora-ji-hun-assets-${aws:accountId}-${aws:region}

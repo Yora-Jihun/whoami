@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ── Chat scrollbar ─────────────────────── */
+.chat-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.chat-scrollbar::-webkit-scrollbar-track {
+    background: #18181b;
+    border-radius: 4px;
+}
+.chat-scrollbar::-webkit-scrollbar-thumb {
+    background: #52525b;
+    border-radius: 4px;
+}
+.chat-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #71717a;
+}
+
+.chat-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #52525b #18181b;
+}
